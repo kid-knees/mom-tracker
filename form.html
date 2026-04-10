@@ -6,6 +6,10 @@
     <title>Daily Log · Amma</title>
     <style>
       :root{
+        /* Theme system
+           - data-theme: light | dark (actual rendered mode)
+           - data-palette: garden | orchid | raspberry | plum | sunset
+        */
         --bg: #f5fbf7;
         --card: #ffffff;
         --text: #183026;
@@ -14,12 +18,14 @@
         --shadow: 0 10px 30px rgba(15, 30, 22, .08);
         --green: #2f7d5a;
         --green2: #3da676;
+        --amber: #b77711;
+        --red: #b64242;
         --focus: rgba(61,166,118,.28);
         --danger: #b64242;
         --chip: rgba(255,255,255,.78);
         --chipShadow: 0 6px 16px rgba(14,30,22,.06);
       }
-      [data-theme="dark"]{
+      :root[data-theme="dark"]{
         --bg: #0b1612;
         --card: #0f1f19;
         --text: #e8f4ee;
@@ -28,21 +34,168 @@
         --shadow: 0 14px 38px rgba(0,0,0,.42);
         --green: #46c08a;
         --green2: #63d7a4;
+        --amber: #f0b34b;
+        --red: #ff7a7a;
         --focus: rgba(99,215,164,.22);
         --danger: #ff7a7a;
         --chip: rgba(15,31,25,.72);
         --chipShadow: 0 10px 26px rgba(0,0,0,.45);
       }
+
+      /* Orchid (provided) */
+      :root[data-palette="orchid"]{
+        --bg: #fbf3fb;
+        --card: #ffffff;
+        --text: #2a0b29;
+        --muted: rgba(42,11,41,.70);
+        --border: rgba(42,11,41,.12);
+        --shadow: 0 10px 30px rgba(20, 6, 20, .10);
+        --green: #c868c7;
+        --green2: #e19ae0;
+        --amber: #83273d;
+        --red: #cf645f;
+        --focus: rgba(200,104,199,.24);
+        --danger: #cf645f;
+        --chip: rgba(255,255,255,.78);
+        --chipShadow: 0 6px 16px rgba(20,6,20,.07);
+      }
+      :root[data-theme="dark"][data-palette="orchid"]{
+        --bg: #0f050f;
+        --card: #160816;
+        --text: #f4def5;
+        --muted: rgba(244,222,245,.74);
+        --border: rgba(244,222,245,.12);
+        --shadow: 0 14px 38px rgba(0,0,0,.45);
+        --green: #e19ae0;
+        --green2: #f2b2f1;
+        --amber: #83273d;
+        --red: #cf645f;
+        --focus: rgba(225,154,224,.20);
+        --danger: #ec7a74;
+        --chip: rgba(22,8,22,.72);
+        --chipShadow: 0 10px 26px rgba(0,0,0,.48);
+      }
+
+      /* Raspberry (provided) */
+      :root[data-palette="raspberry"]{
+        --bg: #fff2fa;
+        --card: #ffffff;
+        --text: #2c071c;
+        --muted: rgba(44,7,28,.72);
+        --border: rgba(44,7,28,.12);
+        --shadow: 0 10px 30px rgba(18, 4, 12, .10);
+        --green: #d94ab8;
+        --green2: #f281d3;
+        --amber: #990f2b;
+        --red: #ec3d43;
+        --focus: rgba(217,74,184,.22);
+        --danger: #ec3d43;
+        --chip: rgba(255,255,255,.78);
+        --chipShadow: 0 6px 16px rgba(18,4,12,.07);
+      }
+      :root[data-theme="dark"][data-palette="raspberry"]{
+        --bg: #24041a;
+        --card: #2c0520;
+        --text: #fbd9f0;
+        --muted: rgba(251,217,240,.75);
+        --border: rgba(251,217,240,.12);
+        --shadow: 0 14px 38px rgba(0,0,0,.46);
+        --green: #f281d3;
+        --green2: #ff9ae0;
+        --amber: #990f2b;
+        --red: #ec3d43;
+        --focus: rgba(242,129,211,.20);
+        --danger: #ff6a6f;
+        --chip: rgba(44,5,32,.72);
+        --chipShadow: 0 10px 26px rgba(0,0,0,.50);
+      }
+
+      /* Plum (added) */
+      :root[data-palette="plum"]{
+        --bg: #f8f4ff;
+        --card: #ffffff;
+        --text: #1f1231;
+        --muted: rgba(31,18,49,.70);
+        --border: rgba(31,18,49,.12);
+        --shadow: 0 10px 30px rgba(12, 8, 20, .10);
+        --green: #8f6df4;
+        --green2: #a78bff;
+        --amber: #c84f8f;
+        --red: #ff6a78;
+        --focus: rgba(143,109,244,.22);
+        --danger: #ff5f6d;
+        --chip: rgba(255,255,255,.78);
+        --chipShadow: 0 6px 16px rgba(12,8,20,.07);
+      }
+      :root[data-theme="dark"][data-palette="plum"]{
+        --bg: #12081c;
+        --card: #160a22;
+        --text: #efe8ff;
+        --muted: rgba(239,232,255,.74);
+        --border: rgba(239,232,255,.12);
+        --shadow: 0 14px 38px rgba(0,0,0,.48);
+        --green: #a78bff;
+        --green2: #b9a2ff;
+        --amber: #c84f8f;
+        --red: #ff6a78;
+        --focus: rgba(167,139,255,.20);
+        --danger: #ff6a78;
+        --chip: rgba(22,10,34,.72);
+        --chipShadow: 0 10px 26px rgba(0,0,0,.52);
+      }
+
+      /* Sunset (added) */
+      :root[data-palette="sunset"]{
+        --bg: #fff6ef;
+        --card: #ffffff;
+        --text: #2a0f07;
+        --muted: rgba(42,15,7,.72);
+        --border: rgba(42,15,7,.12);
+        --shadow: 0 10px 30px rgba(20, 9, 6, .10);
+        --green: #ff6a5a;
+        --green2: #ff7b6d;
+        --amber: #f0589a;
+        --red: #c864ff;
+        --focus: rgba(255,106,90,.22);
+        --danger: #ec3d43;
+        --chip: rgba(255,255,255,.78);
+        --chipShadow: 0 6px 16px rgba(20,9,6,.07);
+      }
+      :root[data-theme="dark"][data-palette="sunset"]{
+        --bg: #12060a;
+        --card: #18080e;
+        --text: #ffe8e4;
+        --muted: rgba(255,232,228,.74);
+        --border: rgba(255,232,228,.12);
+        --shadow: 0 14px 38px rgba(0,0,0,.48);
+        --green: #ff7b6d;
+        --green2: #ff8e82;
+        --amber: #f0589a;
+        --red: #c864ff;
+        --focus: rgba(255,123,109,.20);
+        --danger: #ff6a6f;
+        --chip: rgba(24,8,14,.72);
+        --chipShadow: 0 10px 26px rgba(0,0,0,.52);
+      }
       *{ box-sizing: border-box; }
-      html, body{ height: 100%; }
+      html, body{ height: 100%; overflow-x: hidden; }
       body{
         margin: 0;
         font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
         color: var(--text);
+        background: transparent;
+      }
+      body::before{
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
         background:
-          radial-gradient(900px 500px at 10% 0%, rgba(61,166,118,.14), rgba(61,166,118,0)),
-          radial-gradient(900px 500px at 100% 20%, rgba(47,125,90,.10), rgba(47,125,90,0)),
+          radial-gradient(900px 500px at 10% 0%, color-mix(in srgb, var(--green) 18%, transparent), transparent),
+          radial-gradient(900px 500px at 100% 20%, color-mix(in srgb, var(--green) 12%, transparent), transparent),
           var(--bg);
+        will-change: transform;
+        transform: translateZ(0);
       }
       .wrap{
         min-height: 100%;
@@ -92,9 +245,17 @@
         border-radius: 999px;
         padding: 8px 10px;
         font-size: 12px;
-        color: var(--muted);
+        color: var(--text);
         cursor: pointer;
         user-select: none;
+      }
+      .themeToggle .chev{
+        width: 14px;
+        height: 14px;
+        opacity: .7;
+      }
+      .themeToggle[aria-expanded="true"]{
+        box-shadow: 0 0 0 4px var(--focus), var(--chipShadow);
       }
       .themeToggle strong{
         color: var(--text);
@@ -116,6 +277,116 @@
       }
       [data-theme="dark"] .themeToggleIcon{
         background: rgba(99,215,164,.16);
+      }
+
+      .themeMenu{
+        position: absolute;
+        right: 12px;
+        top: 56px;
+        width: min(320px, calc(100% - 24px));
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        border-radius: 16px;
+        padding: 10px;
+        display: none;
+        z-index: 50;
+        color: var(--text);
+      }
+      .themeMenu.open{ display: block; }
+      .themeMenuHeader{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 6px 6px 10px;
+      }
+      .themeMenuHeader .title{
+        font-weight: 850;
+        letter-spacing: .2px;
+        font-size: 13px;
+      }
+      .themeMenuHeader .sub{
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 2px;
+      }
+      .seg3{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+      }
+      .seg3 button{
+        appearance: none;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--card) 92%, transparent);
+        border-radius: 12px;
+        padding: 10px 10px;
+        cursor: pointer;
+        color: var(--text);
+        font-weight: 750;
+        font-size: 12px;
+      }
+      .seg3 button[aria-pressed="true"]{
+        border-color: color-mix(in srgb, var(--green) 55%, var(--border));
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 18%, transparent);
+        background: color-mix(in srgb, var(--green) 10%, var(--card));
+      }
+      .themeList{
+        margin-top: 10px;
+        display: grid;
+        gap: 8px;
+      }
+      .themeItem{
+        display: grid;
+        grid-template-columns: 38px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--card) 92%, transparent);
+        border-radius: 14px;
+        padding: 10px 10px;
+        cursor: pointer;
+        text-align: left;
+        color: var(--text);
+      }
+      .themeItem:focus{
+        outline: none;
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 18%, transparent);
+      }
+      .swatch{
+        width: 38px;
+        height: 28px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .swatch span{ display:block; }
+      .themeItem .name{
+        font-weight: 850;
+        letter-spacing: .2px;
+        font-size: 13px;
+        line-height: 1.1;
+        color: var(--text);
+      }
+      .themeItem .desc{
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 3px;
+        line-height: 1.25;
+      }
+      .themeItem .check{
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        color: var(--text);
+        opacity: .9;
+        font-weight: 900;
       }
       form{ padding: 16px 18px 18px; }
       .field{ margin: 14px 0; }
@@ -159,7 +430,7 @@
       }
       input[type="time"]{ color-scheme: light dark; }
       input:focus, textarea:focus{
-        border-color: rgba(61,166,118,.65);
+        border-color: color-mix(in srgb, var(--green) 65%, var(--border));
         box-shadow: 0 0 0 4px var(--focus);
       }
       textarea{
@@ -207,9 +478,9 @@
       }
       .seg button:active{ transform: translateY(1px); }
       .seg button[aria-pressed="true"]{
-        border-color: rgba(61,166,118,.65);
-        background: rgba(61,166,118,.10);
-        box-shadow: 0 0 0 4px rgba(61,166,118,.18);
+        border-color: color-mix(in srgb, var(--green) 65%, var(--border));
+        background: color-mix(in srgb, var(--green) 10%, transparent);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 18%, transparent);
       }
       .actions{
         margin-top: 16px;
@@ -241,12 +512,12 @@
         white-space: pre-line;
       }
       .msg.ok{
-        border-color: rgba(61,166,118,.35);
-        background: rgba(61,166,118,.10);
+        border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+        background: color-mix(in srgb, var(--green) 10%, transparent);
       }
       .msg.err{
-        border-color: rgba(182,66,66,.30);
-        background: rgba(182,66,66,.08);
+        border-color: color-mix(in srgb, var(--danger) 30%, var(--border));
+        background: color-mix(in srgb, var(--danger) 8%, transparent);
         color: #5c1f1f;
       }
       .sleepValue{
@@ -255,8 +526,8 @@
         color: var(--green);
       }
       .sleepPill{
-        border: 1px solid rgba(24,48,38,.10);
-        background: rgba(61,166,118,.08);
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--green) 8%, transparent);
         color: var(--text);
         border-radius: 999px;
         padding: 6px 10px;
@@ -322,19 +593,19 @@
         stroke-linejoin: round;
       }
       .sleepHandleFloatingLabel--start{
-        fill: #2a7d52;
+        fill: var(--green2);
       }
       .sleepHandleFloatingLabel--end{
-        fill: #b87318;
+        fill: var(--amber);
       }
       [data-theme="dark"] .sleepHandleFloatingLabel{
         stroke: var(--card);
       }
       [data-theme="dark"] .sleepHandleFloatingLabel--start{
-        fill: #63d7a4;
+        fill: var(--green2);
       }
       [data-theme="dark"] .sleepHandleFloatingLabel--end{
-        fill: #f0b85a;
+        fill: var(--amber);
       }
       [data-theme="dark"] .sleepDialFace .sleepDialTick{
         stroke: rgba(232, 244, 238, 0.22);
@@ -409,10 +680,78 @@
         <header>
           <h1>Daily Health Log</h1>
           <p>A small check‑in for today. Take your time.</p>
-          <button type="button" class="themeToggle" id="themeToggle" aria-label="Toggle theme">
+          <button type="button" class="themeToggle" id="themeToggle" aria-label="Theme settings" aria-haspopup="menu" aria-expanded="false">
             <span class="themeToggleIcon" aria-hidden="true" id="themeToggleIcon">◐</span>
-            <span>Theme <strong id="themeToggleText">Auto</strong></span>
+            <span><span id="themePaletteText">Garden</span> · <strong id="themeToggleText">Auto</strong></span>
+            <svg class="chev" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5.2 7.6a1 1 0 0 1 1.4 0L10 11l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 9a1 1 0 0 1 0-1.4Z" fill="currentColor"/>
+            </svg>
           </button>
+          <div class="themeMenu" id="themeMenu" role="menu" aria-label="Theme menu">
+            <div class="themeMenuHeader">
+              <div>
+                <div class="title">Theme</div>
+                <div class="sub">Choose palette + light/dark</div>
+              </div>
+            </div>
+            <div class="seg3" role="group" aria-label="Theme mode">
+              <button type="button" id="modeAuto" aria-pressed="false">Auto</button>
+              <button type="button" id="modeLight" aria-pressed="false">Light</button>
+              <button type="button" id="modeDark" aria-pressed="false">Dark</button>
+            </div>
+            <div class="themeList" role="group" aria-label="Palettes">
+              <button type="button" class="themeItem" data-palette="garden">
+                <span class="swatch" aria-hidden="true">
+                  <span style="background:#2f7d5a"></span><span style="background:#b77711"></span><span style="background:#b64242"></span>
+                </span>
+                <span>
+                  <div class="name">Garden</div>
+                  <div class="desc">Clean greens, calm contrast.</div>
+                </span>
+                <span class="check" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="themeItem" data-palette="orchid">
+                <span class="swatch" aria-hidden="true">
+                  <span style="background:#e19ae0"></span><span style="background:#83273d"></span><span style="background:#cf645f"></span>
+                </span>
+                <span>
+                  <div class="name">Orchid</div>
+                  <div class="desc">Soft neon on deep plum.</div>
+                </span>
+                <span class="check" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="themeItem" data-palette="raspberry">
+                <span class="swatch" aria-hidden="true">
+                  <span style="background:#f281d3"></span><span style="background:#990f2b"></span><span style="background:#ec3d43"></span>
+                </span>
+                <span>
+                  <div class="name">Raspberry</div>
+                  <div class="desc">Bold berry, clear emphasis.</div>
+                </span>
+                <span class="check" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="themeItem" data-palette="plum">
+                <span class="swatch" aria-hidden="true">
+                  <span style="background:#a78bff"></span><span style="background:#c84f8f"></span><span style="background:#ff6a78"></span>
+                </span>
+                <span>
+                  <div class="name">Plum</div>
+                  <div class="desc">Violet + rose, low glare.</div>
+                </span>
+                <span class="check" aria-hidden="true">✓</span>
+              </button>
+              <button type="button" class="themeItem" data-palette="sunset">
+                <span class="swatch" aria-hidden="true">
+                  <span style="background:#ff7b6d"></span><span style="background:#f0589a"></span><span style="background:#c864ff"></span>
+                </span>
+                <span>
+                  <div class="name">Sunset</div>
+                  <div class="desc">Warm coral with punchy accents.</div>
+                </span>
+                <span class="check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+          </div>
         </header>
         <form id="logForm" novalidate>
           <div class="field">
@@ -450,13 +789,13 @@
                 <svg viewBox="0 0 240 240" role="img" aria-label="Sleep time range">
                   <defs>
                     <linearGradient id="sleepGrad" x1="40" y1="40" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="rgba(81,87,255,.85)"/>
-                      <stop offset="55%" stop-color="rgba(61,166,118,.92)"/>
-                      <stop offset="100%" stop-color="rgba(247,170,64,.92)"/>
+                      <stop offset="0%" stop-color="var(--amber)"/>
+                      <stop offset="55%" stop-color="var(--green2)"/>
+                      <stop offset="100%" stop-color="var(--red)"/>
                     </linearGradient>
                   </defs>
                   <!-- Track -->
-                  <circle cx="120" cy="120" r="92" fill="none" stroke="rgba(24,48,38,.12)" stroke-width="16" pointer-events="none" />
+                  <circle cx="120" cy="120" r="92" fill="none" stroke="var(--border)" stroke-width="16" pointer-events="none" />
                   <!-- Active arc -->
                   <path id="sleepArc" d="" fill="none" stroke="url(#sleepGrad)" stroke-width="16" stroke-linecap="round" pointer-events="none" />
                   <!-- Clock face (ticks + hour labels); above ring so ticks stay visible — filled in sleepWidget.init -->
@@ -468,12 +807,12 @@
 
                   <!-- Handles (two draggable circles) -->
                   <g id="sleepHandleStart" class="handle" tabindex="0" role="slider" aria-label="Sleep time" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0">
-                    <circle id="sleepHandleStartOuter" cx="0" cy="0" r="14" fill="#fff" stroke="rgba(24,48,38,.15)" stroke-width="2"></circle>
-                    <circle id="sleepHandleStartInner" cx="0" cy="0" r="7" fill="rgba(61,166,118,.95)"></circle>
+                    <circle id="sleepHandleStartOuter" cx="0" cy="0" r="14" fill="var(--card)" stroke="var(--border)" stroke-width="2"></circle>
+                    <circle id="sleepHandleStartInner" cx="0" cy="0" r="7" fill="var(--green2)"></circle>
                   </g>
                   <g id="sleepHandleEnd" class="handle" tabindex="0" role="slider" aria-label="Wake time" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0">
-                    <circle id="sleepHandleEndOuter" cx="0" cy="0" r="14" fill="#fff" stroke="rgba(24,48,38,.15)" stroke-width="2"></circle>
-                    <circle id="sleepHandleEndInner" cx="0" cy="0" r="7" fill="rgba(247,170,64,.95)"></circle>
+                    <circle id="sleepHandleEndOuter" cx="0" cy="0" r="14" fill="var(--card)" stroke="var(--border)" stroke-width="2"></circle>
+                    <circle id="sleepHandleEndInner" cx="0" cy="0" r="7" fill="var(--amber)"></circle>
                   </g>
                   <g id="sleepHandleLabels" pointer-events="none">
                     <text id="sleepHandleStartLabel" class="sleepHandleFloatingLabel sleepHandleFloatingLabel--start"></text>
@@ -534,28 +873,59 @@
 
     <script>
       // Theme (persisted)
-      const THEME_KEY = "amma_theme";
-      function getPreferredTheme() {
-        const saved = localStorage.getItem(THEME_KEY);
+      const THEME_MODE_KEY = "amma_theme";
+      const THEME_PALETTE_KEY = "amma_palette";
+      const PALETTES = ["garden", "orchid", "raspberry", "plum", "sunset"];
+      const PALETTE_LABELS = { garden: "Garden", orchid: "Orchid", raspberry: "Raspberry", plum: "Plum", sunset: "Sunset" };
+      function getPreferredThemeMode() {
+        const saved = localStorage.getItem(THEME_MODE_KEY);
         if (saved === "light" || saved === "dark" || saved === "auto") return saved;
         return "auto";
+      }
+      function getPreferredPalette() {
+        const saved = localStorage.getItem(THEME_PALETTE_KEY);
+        return PALETTES.includes(saved) ? saved : "garden";
       }
       function systemTheme() {
         return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
-      function applyTheme(mode) {
+      function applyTheme({ mode, palette } = {}) {
         const m = mode || "auto";
+        const pal = palette || "garden";
         const actual = (m === "auto") ? systemTheme() : m;
         document.documentElement.dataset.theme = actual === "dark" ? "dark" : "light";
-        const txt = document.getElementById("themeToggleText");
+        document.documentElement.dataset.palette = pal;
+        const modeTxt = document.getElementById("themeToggleText");
+        const paletteTxt = document.getElementById("themePaletteText");
         const ic = document.getElementById("themeToggleIcon");
-        if (txt) txt.textContent = m[0].toUpperCase() + m.slice(1);
+        if (modeTxt) modeTxt.textContent = m[0].toUpperCase() + m.slice(1);
+        if (paletteTxt) paletteTxt.textContent = PALETTE_LABELS[pal] || "Theme";
         if (ic) ic.textContent = actual === "dark" ? "◑" : "◐";
+        syncThemeMenuUI();
       }
-      function cycleTheme(mode) {
-        if (mode === "auto") return "light";
-        if (mode === "light") return "dark";
-        return "auto";
+      function setThemeMode(mode) {
+        localStorage.setItem(THEME_MODE_KEY, mode);
+        applyTheme({ mode, palette: getPreferredPalette() });
+      }
+      function setPalette(palette) {
+        localStorage.setItem(THEME_PALETTE_KEY, palette);
+        applyTheme({ mode: getPreferredThemeMode(), palette });
+      }
+      function syncThemeMenuUI() {
+        const mode = getPreferredThemeMode();
+        const palette = getPreferredPalette();
+        const modeBtns = [
+          ["auto", document.getElementById("modeAuto")],
+          ["light", document.getElementById("modeLight")],
+          ["dark", document.getElementById("modeDark")],
+        ];
+        modeBtns.forEach(([key, btn]) => { if (btn) btn.setAttribute("aria-pressed", key === mode ? "true" : "false"); });
+        document.querySelectorAll(".themeItem").forEach((btn) => {
+          const isActive = btn.dataset.palette === palette;
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+          const check = btn.querySelector(".check");
+          if (check) check.style.opacity = isActive ? "1" : "0";
+        });
       }
 
       // Easy to swap:
@@ -588,20 +958,40 @@
       };
 
       // init theme
-      let themeMode = getPreferredTheme();
-      applyTheme(themeMode);
+      applyTheme({ mode: getPreferredThemeMode(), palette: getPreferredPalette() });
       const mm = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
       if (mm && mm.addEventListener) {
         mm.addEventListener("change", () => {
-          if (getPreferredTheme() === "auto") applyTheme("auto");
+          if (getPreferredThemeMode() === "auto") applyTheme({ mode: "auto", palette: getPreferredPalette() });
         });
       }
       const themeToggleBtn = document.getElementById("themeToggle");
-      if (themeToggleBtn) {
-        themeToggleBtn.addEventListener("click", () => {
-          themeMode = cycleTheme(getPreferredTheme());
-          localStorage.setItem(THEME_KEY, themeMode);
-          applyTheme(themeMode);
+      const themeMenu = document.getElementById("themeMenu");
+      function setMenuOpen(open) {
+        if (!themeToggleBtn || !themeMenu) return;
+        themeToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        themeMenu.classList.toggle("open", !!open);
+        if (open) syncThemeMenuUI();
+      }
+      function isMenuOpen() { return themeToggleBtn && themeToggleBtn.getAttribute("aria-expanded") === "true"; }
+      if (themeToggleBtn && themeMenu) {
+        themeToggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setMenuOpen(!isMenuOpen());
+        });
+        document.addEventListener("click", () => setMenuOpen(false));
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenuOpen(false); });
+        themeMenu.addEventListener("click", (e) => e.stopPropagation());
+
+        const modeAuto = document.getElementById("modeAuto");
+        const modeLight = document.getElementById("modeLight");
+        const modeDark = document.getElementById("modeDark");
+        if (modeAuto) modeAuto.addEventListener("click", () => setThemeMode("auto"));
+        if (modeLight) modeLight.addEventListener("click", () => setThemeMode("light"));
+        if (modeDark) modeDark.addEventListener("click", () => setThemeMode("dark"));
+
+        document.querySelectorAll(".themeItem").forEach((btn) => {
+          btn.addEventListener("click", () => setPalette(btn.dataset.palette || "garden"));
         });
       }
 
