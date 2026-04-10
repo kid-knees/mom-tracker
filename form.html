@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Log · Amma</title>
+    <style>
+      :root{
+        --bg: #f5fbf7;
+        --card: #ffffff;
+        --text: #183026;
+        --muted: #4c6b5c;
+        --border: rgba(24,48,38,.12);
+        --shadow: 0 10px 30px rgba(15, 30, 22, .08);
+        --green: #2f7d5a;
+        --green2: #3da676;
+        --focus: rgba(61,166,118,.28);
+        --danger: #b64242;
+        --chip: rgba(255,255,255,.78);
+        --chipShadow: 0 6px 16px rgba(14,30,22,.06);
+      }
+      [data-theme="dark"]{
+        --bg: #0b1612;
+        --card: #0f1f19;
+        --text: #e8f4ee;
+        --muted: rgba(232,244,238,.72);
+        --border: rgba(232,244,238,.12);
+        --shadow: 0 14px 38px rgba(0,0,0,.42);
+        --green: #46c08a;
+        --green2: #63d7a4;
+        --focus: rgba(99,215,164,.22);
+        --danger: #ff7a7a;
+        --chip: rgba(15,31,25,.72);
+        --chipShadow: 0 10px 26px rgba(0,0,0,.45);
+      }
+      *{ box-sizing: border-box; }
+      html, body{ height: 100%; }
+      body{
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background:
+          radial-gradient(900px 500px at 10% 0%, rgba(61,166,118,.14), rgba(61,166,118,0)),
+          radial-gradient(900px 500px at 100% 20%, rgba(47,125,90,.10), rgba(47,125,90,0)),
+          var(--bg);
+      }
+      .wrap{
+        min-height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 18px 14px 28px;
+      }
+      .card{
+        width: min(520px, 100%);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      header{
+        padding: 18px 18px 10px;
+        border-bottom: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(61,166,118,.08), rgba(255,255,255,0));
+        position: relative;
+      }
+      [data-theme="dark"] header{
+        background: linear-gradient(180deg, rgba(99,215,164,.10), rgba(15,31,25,0));
+      }
+      header h1{
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: .2px;
+      }
+      header p{
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .themeToggle{
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--border);
+        background: var(--chip);
+        box-shadow: var(--chipShadow);
+        backdrop-filter: blur(8px);
+        border-radius: 999px;
+        padding: 8px 10px;
+        font-size: 12px;
+        color: var(--muted);
+        cursor: pointer;
+        user-select: none;
+      }
+      .themeToggle strong{
+        color: var(--text);
+        font-weight: 750;
+      }
+      .themeToggle:focus{
+        outline: none;
+        box-shadow: 0 0 0 4px var(--focus), var(--chipShadow);
+      }
+      .themeToggleIcon{
+        width: 18px;
+        height: 18px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        background: rgba(61,166,118,.14);
+        color: var(--text);
+        font-weight: 900;
+      }
+      [data-theme="dark"] .themeToggleIcon{
+        background: rgba(99,215,164,.16);
+      }
+      form{ padding: 16px 18px 18px; }
+      .field{ margin: 14px 0; }
+      .labelRow{
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      label{
+        font-weight: 650;
+        font-size: 14px;
+      }
+      .hint{
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .row{
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .two{
+        grid-template-columns: 1fr 1fr;
+      }
+      @media (max-width: 420px){
+        .two{ grid-template-columns: 1fr; }
+      }
+      input[type="number"],
+      input[type="time"],
+      textarea{
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        padding: 14px 14px;
+        font-size: 16px;
+        outline: none;
+        background: var(--card);
+        color: var(--text);
+      }
+      input[type="time"]{ color-scheme: light dark; }
+      input:focus, textarea:focus{
+        border-color: rgba(61,166,118,.65);
+        box-shadow: 0 0 0 4px var(--focus);
+      }
+      textarea{
+        resize: vertical;
+        min-height: 88px;
+        line-height: 1.35;
+      }
+      .unitWrap{
+        position: relative;
+      }
+      .unit{
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        font-size: 13px;
+        pointer-events: none;
+        background: rgba(245,251,247,.85);
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(24,48,38,.08);
+      }
+      [data-theme="dark"] .unit{
+        background: rgba(15, 31, 25, 0.9);
+        background: color-mix(in srgb, var(--card) 90%, transparent);
+        border-color: var(--border);
+      }
+      .seg{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+      }
+      .seg button{
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--card);
+        min-height: 48px;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 650;
+        color: var(--text);
+        cursor: pointer;
+        transition: transform .06s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+      }
+      .seg button:active{ transform: translateY(1px); }
+      .seg button[aria-pressed="true"]{
+        border-color: rgba(61,166,118,.65);
+        background: rgba(61,166,118,.10);
+        box-shadow: 0 0 0 4px rgba(61,166,118,.18);
+      }
+      .actions{
+        margin-top: 16px;
+        display: grid;
+        gap: 10px;
+      }
+      .submit{
+        min-height: 52px;
+        border: 0;
+        border-radius: 16px;
+        background: linear-gradient(180deg, var(--green2), var(--green));
+        color: #fff;
+        font-size: 16px;
+        font-weight: 750;
+        cursor: pointer;
+        box-shadow: 0 14px 24px rgba(47,125,90,.22);
+      }
+      .submit:disabled{
+        opacity: .65;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+      .msg{
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        padding: 12px 12px;
+        font-size: 14px;
+        line-height: 1.3;
+        white-space: pre-line;
+      }
+      .msg.ok{
+        border-color: rgba(61,166,118,.35);
+        background: rgba(61,166,118,.10);
+      }
+      .msg.err{
+        border-color: rgba(182,66,66,.30);
+        background: rgba(182,66,66,.08);
+        color: #5c1f1f;
+      }
+      .sleepValue{
+        font-variant-numeric: tabular-nums;
+        font-weight: 750;
+        color: var(--green);
+      }
+      .sleepPill{
+        border: 1px solid rgba(24,48,38,.10);
+        background: rgba(61,166,118,.08);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .sleepDialRow{
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 10px;
+        place-items: center;
+        width: 100%;
+      }
+      .sleepDial{
+        width: min(300px, 100%);
+        aspect-ratio: 1 / 1;
+        display: grid;
+        place-items: center;
+      }
+      .sleepDial svg{
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        touch-action: none;
+        user-select: none;
+        cursor: default;
+      }
+      .sleepDial svg .handle{
+        cursor: grab;
+      }
+      .sleepDial svg .handle:active{
+        cursor: grabbing;
+      }
+      .sleepDialFace .sleepDialTick{
+        stroke: rgba(76, 107, 92, 0.38);
+        stroke-width: 1.15;
+      }
+      .sleepDialFace .sleepDialTickMajor{
+        stroke: rgba(76, 107, 92, 0.52);
+        stroke-width: 1.85;
+      }
+      .sleepDialFaceLabel{
+        fill: var(--muted);
+        font-size: 9px;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+      .sleepHandleFloatingLabel{
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+        font-size: 12px;
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+        text-anchor: middle;
+        dominant-baseline: middle;
+        pointer-events: none;
+        fill: var(--text);
+        paint-order: stroke fill;
+        stroke: var(--card);
+        stroke-width: 3.5px;
+        stroke-linejoin: round;
+      }
+      .sleepHandleFloatingLabel--start{
+        fill: #2a7d52;
+      }
+      .sleepHandleFloatingLabel--end{
+        fill: #b87318;
+      }
+      [data-theme="dark"] .sleepHandleFloatingLabel{
+        stroke: var(--card);
+      }
+      [data-theme="dark"] .sleepHandleFloatingLabel--start{
+        fill: #63d7a4;
+      }
+      [data-theme="dark"] .sleepHandleFloatingLabel--end{
+        fill: #f0b85a;
+      }
+      [data-theme="dark"] .sleepDialFace .sleepDialTick{
+        stroke: rgba(232, 244, 238, 0.22);
+      }
+      [data-theme="dark"] .sleepDialFace .sleepDialTickMajor{
+        stroke: rgba(232, 244, 238, 0.34);
+      }
+      .sleepDialCenter{
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+      .sleepDialDuration{
+        font-size: 34px;
+        font-weight: 850;
+        fill: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .sleepDialSub{
+        font-size: 12px;
+        fill: var(--muted);
+        letter-spacing: .2px;
+      }
+      .sleepMetaRow{
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+      .sleepFallback{
+        width: 100%;
+        display: none;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .sleepFallback.show{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .sleepMiniBtn{
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--card);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-weight: 700;
+        cursor: pointer;
+        color: var(--text);
+      }
+      .sleepMiniBtn:active{ transform: translateY(1px); }
+      .footerNote{
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .srOnly{
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0,0,0,0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <header>
+          <h1>Daily Health Log</h1>
+          <p>A small check‑in for today. Take your time.</p>
+          <button type="button" class="themeToggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="themeToggleIcon" aria-hidden="true" id="themeToggleIcon">◐</span>
+            <span>Theme <strong id="themeToggleText">Auto</strong></span>
+          </button>
+        </header>
+        <form id="logForm" novalidate>
+          <div class="field">
+            <div class="labelRow">
+              <label for="bloodSugar">Post-dinner blood sugar</label>
+              <div class="hint">mg/dL</div>
+            </div>
+            <div class="unitWrap">
+              <input
+                id="bloodSugar"
+                name="bloodSugar"
+                type="number"
+                inputmode="numeric"
+                min="40"
+                max="600"
+                step="1"
+                placeholder="e.g. 140"
+                required
+              />
+              <div class="unit">mg/dL</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="labelRow">
+              <label>Sleep last night</label>
+              <div class="hint"><span class="sleepValue" id="sleepHoursLabel">—</span></div>
+            </div>
+            <input id="sleepStart" name="sleepStart" type="time" required class="srOnly" />
+            <input id="sleepEnd" name="sleepEnd" type="time" required class="srOnly" />
+            <input id="sleepHours" name="sleepHours" type="hidden" />
+
+            <div class="sleepDialRow">
+              <div class="sleepDial" id="sleepDial" aria-label="Sleep time dial">
+                <svg viewBox="0 0 240 240" role="img" aria-label="Sleep time range">
+                  <defs>
+                    <linearGradient id="sleepGrad" x1="40" y1="40" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="rgba(81,87,255,.85)"/>
+                      <stop offset="55%" stop-color="rgba(61,166,118,.92)"/>
+                      <stop offset="100%" stop-color="rgba(247,170,64,.92)"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Track -->
+                  <circle cx="120" cy="120" r="92" fill="none" stroke="rgba(24,48,38,.12)" stroke-width="16" pointer-events="none" />
+                  <!-- Active arc -->
+                  <path id="sleepArc" d="" fill="none" stroke="url(#sleepGrad)" stroke-width="16" stroke-linecap="round" pointer-events="none" />
+                  <!-- Clock face (ticks + hour labels); above ring so ticks stay visible — filled in sleepWidget.init -->
+                  <g id="sleepDialFace" class="sleepDialFace" pointer-events="none"></g>
+
+                  <!-- Center labels -->
+                  <text class="sleepDialCenter sleepDialDuration" x="120" y="112" id="sleepDurationText" pointer-events="none">—</text>
+                  <text class="sleepDialCenter sleepDialSub" x="120" y="140" pointer-events="none">sleep duration</text>
+
+                  <!-- Handles (two draggable circles) -->
+                  <g id="sleepHandleStart" class="handle" tabindex="0" role="slider" aria-label="Sleep time" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0">
+                    <circle id="sleepHandleStartOuter" cx="0" cy="0" r="14" fill="#fff" stroke="rgba(24,48,38,.15)" stroke-width="2"></circle>
+                    <circle id="sleepHandleStartInner" cx="0" cy="0" r="7" fill="rgba(61,166,118,.95)"></circle>
+                  </g>
+                  <g id="sleepHandleEnd" class="handle" tabindex="0" role="slider" aria-label="Wake time" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0">
+                    <circle id="sleepHandleEndOuter" cx="0" cy="0" r="14" fill="#fff" stroke="rgba(24,48,38,.15)" stroke-width="2"></circle>
+                    <circle id="sleepHandleEndInner" cx="0" cy="0" r="7" fill="rgba(247,170,64,.95)"></circle>
+                  </g>
+                  <g id="sleepHandleLabels" pointer-events="none">
+                    <text id="sleepHandleStartLabel" class="sleepHandleFloatingLabel sleepHandleFloatingLabel--start"></text>
+                    <text id="sleepHandleEndLabel" class="sleepHandleFloatingLabel sleepHandleFloatingLabel--end"></text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="sleepMetaRow" aria-hidden="true">
+                <div class="sleepPill" id="sleepHoursPill">—</div>
+              </div>
+
+              <button type="button" class="sleepMiniBtn" id="sleepEditBtn">Edit times</button>
+              <div class="sleepFallback" id="sleepFallback">
+                <div>
+                  <label class="srOnly" for="sleepStartFallback">Sleep time</label>
+                  <input id="sleepStartFallback" type="time" />
+                  <div class="footerNote">Sleep</div>
+                </div>
+                <div>
+                  <label class="srOnly" for="sleepEndFallback">Wake time</label>
+                  <input id="sleepEndFallback" type="time" />
+                  <div class="footerNote">Wake</div>
+                </div>
+              </div>
+            </div>
+            <div class="footerNote">Drag the two dots to set sleep and wake time.</div>
+          </div>
+
+          <div class="field">
+            <div class="labelRow">
+              <label>Snacks today</label>
+              <div class="hint">tap one</div>
+            </div>
+            <div class="seg" role="group" aria-label="Snacks today">
+              <button type="button" class="snackBtn" data-value="None" aria-pressed="false">None</button>
+              <button type="button" class="snackBtn" data-value="A little" aria-pressed="false">A little</button>
+              <button type="button" class="snackBtn" data-value="Quite a bit" aria-pressed="false">Quite a bit</button>
+            </div>
+            <input type="hidden" id="snacks" name="snacks" required />
+          </div>
+
+          <div class="field">
+            <div class="labelRow">
+              <label for="note">Note (optional)</label>
+              <div class="hint">anything worth noting…</div>
+            </div>
+            <textarea id="note" name="note" placeholder="anything worth noting..."></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="submit" id="submitBtn" type="submit">Submit</button>
+            <div id="message" class="msg" style="display:none"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Theme (persisted)
+      const THEME_KEY = "amma_theme";
+      function getPreferredTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") return saved;
+        return "auto";
+      }
+      function systemTheme() {
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function applyTheme(mode) {
+        const m = mode || "auto";
+        const actual = (m === "auto") ? systemTheme() : m;
+        document.documentElement.dataset.theme = actual === "dark" ? "dark" : "light";
+        const txt = document.getElementById("themeToggleText");
+        const ic = document.getElementById("themeToggleIcon");
+        if (txt) txt.textContent = m[0].toUpperCase() + m.slice(1);
+        if (ic) ic.textContent = actual === "dark" ? "◑" : "◐";
+      }
+      function cycleTheme(mode) {
+        if (mode === "auto") return "light";
+        if (mode === "light") return "dark";
+        return "auto";
+      }
+
+      // Easy to swap:
+      const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz6dwxTsCTDgdh_gtfsxfPFQ_coafWlh5juwU76U08p8b8l_a6JwHj_GbC0nxuGoaIl/exec";
+
+      const els = {
+        form: document.getElementById("logForm"),
+        bloodSugar: document.getElementById("bloodSugar"),
+        sleepStart: document.getElementById("sleepStart"),
+        sleepEnd: document.getElementById("sleepEnd"),
+        sleepHours: document.getElementById("sleepHours"),
+        sleepHoursLabel: document.getElementById("sleepHoursLabel"),
+        sleepHoursPill: document.getElementById("sleepHoursPill"),
+        sleepDial: document.getElementById("sleepDial"),
+        sleepArc: document.getElementById("sleepArc"),
+        sleepHandleStart: document.getElementById("sleepHandleStart"),
+        sleepHandleEnd: document.getElementById("sleepHandleEnd"),
+        sleepHandleStartLabel: document.getElementById("sleepHandleStartLabel"),
+        sleepHandleEndLabel: document.getElementById("sleepHandleEndLabel"),
+        sleepDurationText: document.getElementById("sleepDurationText"),
+        sleepEditBtn: document.getElementById("sleepEditBtn"),
+        sleepFallback: document.getElementById("sleepFallback"),
+        sleepStartFallback: document.getElementById("sleepStartFallback"),
+        sleepEndFallback: document.getElementById("sleepEndFallback"),
+        snackBtns: Array.from(document.querySelectorAll(".snackBtn")),
+        snacks: document.getElementById("snacks"),
+        note: document.getElementById("note"),
+        submitBtn: document.getElementById("submitBtn"),
+        message: document.getElementById("message"),
+      };
+
+      // init theme
+      let themeMode = getPreferredTheme();
+      applyTheme(themeMode);
+      const mm = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      if (mm && mm.addEventListener) {
+        mm.addEventListener("change", () => {
+          if (getPreferredTheme() === "auto") applyTheme("auto");
+        });
+      }
+      const themeToggleBtn = document.getElementById("themeToggle");
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", () => {
+          themeMode = cycleTheme(getPreferredTheme());
+          localStorage.setItem(THEME_KEY, themeMode);
+          applyTheme(themeMode);
+        });
+      }
+
+      function showMessage(kind, text) {
+        els.message.style.display = "block";
+        els.message.className = "msg " + (kind === "ok" ? "ok" : "err");
+        els.message.textContent = text;
+      }
+
+      function clearMessage() {
+        els.message.style.display = "none";
+        els.message.textContent = "";
+      }
+
+      function parseTimeToMinutes(hhmm) {
+        if (!hhmm || typeof hhmm !== "string") return null;
+        const m = hhmm.match(/^(\d{1,2}):(\d{2})$/);
+        if (!m) return null;
+        const h = Number(m[1]);
+        const min = Number(m[2]);
+        if (!Number.isFinite(h) || !Number.isFinite(min)) return null;
+        if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+        return h * 60 + min;
+      }
+
+      function computeSleepHours(startHHMM, endHHMM) {
+        const start = parseTimeToMinutes(startHHMM);
+        const end0 = parseTimeToMinutes(endHHMM);
+        if (start === null || end0 === null) return null;
+        let end = end0;
+        if (end < start) end += 24 * 60; // crossed midnight
+        const mins = end - start;
+        if (mins <= 0) return null;
+        const hours = mins / 60;
+        return Math.round(hours * 100) / 100; // 2 decimals, minute-accurate
+      }
+
+      function minutesToHHMM(mins) {
+        const m = ((mins % (24 * 60)) + (24 * 60)) % (24 * 60);
+        const h = Math.floor(m / 60);
+        const mm = m % 60;
+        return `${String(h).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+      }
+
+      function hhmmToMinutes(hhmm) {
+        return parseTimeToMinutes(hhmm);
+      }
+
+      function formatHoursToHM(hours) {
+        if (!(hours > 0)) return "—";
+        const totalMins = Math.round(hours * 60);
+        const h = Math.floor(totalMins / 60);
+        const m = totalMins % 60;
+        if (m === 0) return `${h}h`;
+        return `${h}h ${String(m).padStart(2, "0")}m`;
+      }
+
+      function formatHHMM12(hhmm) {
+        const mins = parseTimeToMinutes(hhmm);
+        if (mins === null) return "—";
+        const h24 = Math.floor(mins / 60);
+        const m = mins % 60;
+        const ampm = h24 >= 12 ? "PM" : "AM";
+        const h12 = ((h24 + 11) % 12) + 1;
+        return `${h12}:${String(m).padStart(2, "0")} ${ampm}`;
+      }
+
+      function snapMinutes(mins, step) {
+        const s = Math.max(1, Number(step) || 1);
+        return ((Math.round(mins / s) * s) % (24 * 60) + (24 * 60)) % (24 * 60);
+      }
+
+      function minsDiffWrap(startMin, endMin) {
+        return ((endMin - startMin) % (24 * 60) + (24 * 60)) % (24 * 60);
+      }
+
+      function pointOnCircle(cx, cy, r, minutes) {
+        const a = (minutes / (24 * 60)) * Math.PI * 2 - Math.PI / 2;
+        return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+      }
+
+      function minutesFromPointer(svg, clientX, clientY) {
+        const rect = svg.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        let ang = Math.atan2(dy, dx); // -pi..pi, 0 at +x
+        ang += Math.PI / 2; // now 0 at top
+        if (ang < 0) ang += Math.PI * 2;
+        const mins = (ang / (Math.PI * 2)) * (24 * 60);
+        return mins;
+      }
+
+      function describeArcPath(cx, cy, r, startMin, endMin) {
+        const delta = minsDiffWrap(startMin, endMin);
+        if (delta <= 0) return "";
+        const start = pointOnCircle(cx, cy, r, startMin);
+        const end = pointOnCircle(cx, cy, r, endMin);
+        const largeArc = delta > 12 * 60 ? 1 : 0;
+        const sweep = 1; // clockwise
+        return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} ${sweep} ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+      }
+
+      const sleepWidget = (() => {
+        const STEP_MINS = 5;
+        const MIN_DURATION = STEP_MINS;
+        const CX = 120;
+        const CY = 120;
+        const R = 92;
+
+        let startMin = 22 * 60; // 10:00 PM
+        let endMin = 6 * 60; // 6:00 AM
+        let dragging = null; // "start" | "end" | null
+
+        function applyToForm() {
+          const startHHMM = minutesToHHMM(startMin);
+          const endHHMM = minutesToHHMM(endMin);
+
+          els.sleepStart.value = startHHMM;
+          els.sleepEnd.value = endHHMM;
+
+          els.sleepStartFallback.value = startHHMM;
+          els.sleepEndFallback.value = endHHMM;
+
+          const hours = computeSleepHours(startHHMM, endHHMM);
+          els.sleepHours.value = hours === null ? "" : String(hours);
+
+          const start12 = formatHHMM12(startHHMM);
+          const end12 = formatHHMM12(endHHMM);
+          els.sleepHoursPill.textContent = formatHoursToHM(hours);
+          els.sleepHoursLabel.textContent = hours === null ? "—" : (hours.toFixed(hours % 1 === 0 ? 0 : 2) + " hrs");
+          els.sleepDurationText.textContent = formatHoursToHM(hours);
+
+          els.sleepHandleStart.setAttribute("aria-valuenow", String(startMin));
+          els.sleepHandleEnd.setAttribute("aria-valuenow", String(endMin));
+          els.sleepHandleStart.setAttribute("aria-valuetext", start12);
+          els.sleepHandleEnd.setAttribute("aria-valuetext", end12);
+          els.sleepHandleStart.setAttribute("aria-label", "Sleep, " + start12);
+          els.sleepHandleEnd.setAttribute("aria-label", "Wake, " + end12);
+        }
+
+        function render() {
+          const arc = describeArcPath(CX, CY, R, startMin, endMin);
+          els.sleepArc.setAttribute("d", arc);
+
+          const pStart = pointOnCircle(CX, CY, R, startMin);
+          const pEnd = pointOnCircle(CX, CY, R, endMin);
+
+          els.sleepHandleStart.setAttribute("transform", `translate(${pStart.x.toFixed(2)} ${pStart.y.toFixed(2)})`);
+          els.sleepHandleEnd.setAttribute("transform", `translate(${pEnd.x.toFixed(2)} ${pEnd.y.toFixed(2)})`);
+
+          const labelR = R + 28;
+          const startHHMM = minutesToHHMM(startMin);
+          const endHHMM = minutesToHHMM(endMin);
+          const start12 = formatHHMM12(startHHMM);
+          const end12 = formatHHMM12(endHHMM);
+          const pLabS = pointOnCircle(CX, CY, labelR, startMin);
+          const pLabE = pointOnCircle(CX, CY, labelR, endMin);
+          els.sleepHandleStartLabel.setAttribute("x", pLabS.x.toFixed(2));
+          els.sleepHandleStartLabel.setAttribute("y", pLabS.y.toFixed(2));
+          els.sleepHandleStartLabel.textContent = start12;
+          els.sleepHandleEndLabel.setAttribute("x", pLabE.x.toFixed(2));
+          els.sleepHandleEndLabel.setAttribute("y", pLabE.y.toFixed(2));
+          els.sleepHandleEndLabel.textContent = end12;
+
+          applyToForm();
+        }
+
+        function enforceMinDuration() {
+          const d = minsDiffWrap(startMin, endMin);
+          if (d === 0) {
+            endMin = (startMin + MIN_DURATION) % (24 * 60);
+          } else if (d < MIN_DURATION) {
+            if (dragging === "start") {
+              startMin = (endMin - MIN_DURATION + (24 * 60)) % (24 * 60);
+            } else if (dragging === "end") {
+              endMin = (startMin + MIN_DURATION) % (24 * 60);
+            } else {
+              endMin = (startMin + MIN_DURATION) % (24 * 60);
+            }
+          }
+        }
+
+        function setMinutes(which, minsRaw) {
+          const mins = snapMinutes(minsRaw, STEP_MINS);
+          if (which === "start") startMin = mins;
+          else endMin = mins;
+          enforceMinDuration();
+          render();
+        }
+
+        function onHandlePointerDown(which, e) {
+          e.preventDefault();
+          const svg = els.sleepDial.querySelector("svg");
+          dragging = which;
+          svg.setPointerCapture(e.pointerId);
+          setMinutes(which, minutesFromPointer(svg, e.clientX, e.clientY));
+        }
+
+        function onPointerMove(e) {
+          if (!dragging) return;
+          const svg = els.sleepDial.querySelector("svg");
+          setMinutes(dragging, minutesFromPointer(svg, e.clientX, e.clientY));
+        }
+
+        function onPointerUp() {
+          dragging = null;
+        }
+
+        function onKeyDown(which, e) {
+          const key = e.key;
+          if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(key)) return;
+          e.preventDefault();
+          const dir = (key === "ArrowLeft" || key === "ArrowUp") ? -1 : 1;
+          dragging = which;
+          const cur = which === "start" ? startMin : endMin;
+          setMinutes(which, cur + dir * STEP_MINS);
+          dragging = null;
+        }
+
+        function setFromHHMM(startHHMM, endHHMM) {
+          const s = hhmmToMinutes(startHHMM);
+          const en = hhmmToMinutes(endHHMM);
+          if (s === null || en === null) return;
+          startMin = snapMinutes(s, STEP_MINS);
+          endMin = snapMinutes(en, STEP_MINS);
+          enforceMinDuration();
+          render();
+        }
+
+        function reset() {
+          startMin = 22 * 60;
+          endMin = 6 * 60;
+          dragging = null;
+          render();
+        }
+
+        function mountClockFace() {
+          const face = document.getElementById("sleepDialFace");
+          if (!face || face.dataset.mounted) return;
+          face.dataset.mounted = "1";
+          const ns = "http://www.w3.org/2000/svg";
+          const tickInner = 84;
+          const tickOuter = 96;
+          const tickMajorOuter = 99;
+          const labelR = 110;
+          const majorMins = new Set([0, 6 * 60, 12 * 60, 18 * 60]);
+
+          for (let h = 0; h < 24; h++) {
+            const mins = h * 60;
+            const major = majorMins.has(mins);
+            const innerR = major ? tickInner : tickInner + 1.5;
+            const outerR = major ? tickMajorOuter : tickOuter;
+            const inner = pointOnCircle(CX, CY, innerR, mins);
+            const outer = pointOnCircle(CX, CY, outerR, mins);
+            const line = document.createElementNS(ns, "line");
+            line.setAttribute("x1", inner.x.toFixed(2));
+            line.setAttribute("y1", inner.y.toFixed(2));
+            line.setAttribute("x2", outer.x.toFixed(2));
+            line.setAttribute("y2", outer.y.toFixed(2));
+            line.setAttribute("class", major ? "sleepDialTickMajor" : "sleepDialTick");
+            face.appendChild(line);
+          }
+
+          [
+            { m: 0, t: "12 AM" },
+            { m: 6 * 60, t: "6 AM" },
+            { m: 12 * 60, t: "12 PM" },
+            { m: 18 * 60, t: "6 PM" },
+          ].forEach(({ m, t }) => {
+            const p = pointOnCircle(CX, CY, labelR, m);
+            const text = document.createElementNS(ns, "text");
+            text.setAttribute("x", p.x.toFixed(2));
+            text.setAttribute("y", p.y.toFixed(2));
+            text.setAttribute("text-anchor", "middle");
+            text.setAttribute("dominant-baseline", "middle");
+            text.setAttribute("class", "sleepDialFaceLabel");
+            text.textContent = t;
+            face.appendChild(text);
+          });
+        }
+
+        function init() {
+          mountClockFace();
+          const svg = els.sleepDial.querySelector("svg");
+          svg.addEventListener("pointermove", (e) => { if (dragging) { clearMessage(); onPointerMove(e); } });
+          svg.addEventListener("pointerup", onPointerUp);
+          svg.addEventListener("pointercancel", onPointerUp);
+
+          els.sleepHandleStart.addEventListener("pointerdown", (e) => { clearMessage(); onHandlePointerDown("start", e); });
+          els.sleepHandleEnd.addEventListener("pointerdown", (e) => { clearMessage(); onHandlePointerDown("end", e); });
+
+          els.sleepHandleStart.addEventListener("keydown", (e) => { clearMessage(); onKeyDown("start", e); });
+          els.sleepHandleEnd.addEventListener("keydown", (e) => { clearMessage(); onKeyDown("end", e); });
+
+          els.sleepEditBtn.addEventListener("click", () => {
+            const show = !els.sleepFallback.classList.contains("show");
+            els.sleepFallback.classList.toggle("show", show);
+            if (show) {
+              els.sleepStartFallback.focus();
+            }
+          });
+
+          els.sleepStartFallback.addEventListener("input", () => { clearMessage(); setFromHHMM(els.sleepStartFallback.value, els.sleepEndFallback.value); });
+          els.sleepEndFallback.addEventListener("input", () => { clearMessage(); setFromHHMM(els.sleepStartFallback.value, els.sleepEndFallback.value); });
+
+          render();
+        }
+
+        return { init, reset, setFromHHMM };
+      })();
+
+      function setSnack(value) {
+        els.snacks.value = value || "";
+        els.snackBtns.forEach((btn) => {
+          const selected = btn.dataset.value === value;
+          btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+      }
+
+      function looksLikeUrl(s) {
+        if (!s) return false;
+        if (typeof s !== "string") return false;
+        const t = s.trim();
+        if (!t) return false;
+        if (t === "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE") return false;
+        if (t.includes("PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) return false;
+        return /^https:\/\/\S+$/i.test(t);
+      }
+
+      els.snackBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          clearMessage();
+          setSnack(btn.dataset.value);
+        });
+      });
+
+      els.bloodSugar.addEventListener("input", () => clearMessage());
+      els.note.addEventListener("input", () => clearMessage());
+      els.form.addEventListener("reset", () => {
+        // Ensure UI + hidden values return to a valid default.
+        sleepWidget.reset();
+      });
+
+      els.form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearMessage();
+
+        const bloodSugar = Number(els.bloodSugar.value);
+        const sleepStart = els.sleepStart.value;
+        const sleepEnd = els.sleepEnd.value;
+        const sleepHours = Number(els.sleepHours.value);
+        const snacks = els.snacks.value;
+        const note = (els.note.value || "").trim();
+
+        const missing = [];
+        if (!(bloodSugar > 0)) missing.push("blood sugar");
+        if (!sleepStart) missing.push("sleep time");
+        if (!sleepEnd) missing.push("wake time");
+        if (!(sleepHours > 0)) missing.push("sleep hours");
+        if (!snacks) missing.push("snacks");
+
+        if (missing.length) {
+          showMessage("err", "Please fill: " + missing.join(", ") + ".");
+          return;
+        }
+
+        if (!looksLikeUrl(APPS_SCRIPT_WEB_APP_URL)) {
+          showMessage("err", "Set APPS_SCRIPT_WEB_APP_URL in this file to your Apps Script Web App URL (must start with https://).");
+          return;
+        }
+
+        const payload = {
+          bloodSugar,
+          sleepStart,
+          sleepEnd,
+          sleepHours,
+          snacks,
+          note,
+        };
+
+        els.submitBtn.disabled = true;
+        els.submitBtn.textContent = "Submitting…";
+
+        try {
+          // Apps Script web apps often can't return CORS headers reliably.
+          // Using no-cors lets us POST from static pages; response will be opaque.
+          const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            mode: "no-cors",
+            redirect: "follow",
+          });
+
+          // With no-cors, we can't read res.ok/body. If the network succeeded, assume logged.
+          if (!res) throw new Error("Failed to fetch");
+
+          showMessage("ok", "Logged! Good job.");
+          els.form.reset();
+          setSnack("");
+        } catch (err) {
+          const msg = String(err && err.message ? err.message : err);
+          if (msg === "Failed to fetch") {
+            showMessage(
+              "err",
+              [
+                "Failed to fetch. This usually means the Apps Script Web App isn’t publicly accessible or the browser blocked it.",
+                "Checklist:",
+                "1) Open your Web App URL in a new tab — it should show {\"status\":\"ok\"} (no login).",
+                "2) Apps Script deployment: Execute as Me, access = Anyone.",
+                "3) Make sure you’re using the /exec URL from the latest deployment (not the editor preview).",
+              ].join("\n")
+            );
+          } else {
+            showMessage("err", msg);
+          }
+        } finally {
+          els.submitBtn.disabled = false;
+          els.submitBtn.textContent = "Submit";
+        }
+      });
+
+      // initial state
+      sleepWidget.init();
+    </script>
+  </body>
+</html>

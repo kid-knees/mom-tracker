@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amma’s Health</title>
+    <style>
+      :root{
+        --bg: #f6faf7;
+        --card: #ffffff;
+        --text: #142a22;
+        --muted: #4c6b5c;
+        --border: rgba(20,42,34,.10);
+        --shadow: 0 12px 34px rgba(14, 30, 22, .09);
+        --green: #2f7d5a;
+        --amber: #b77711;
+        --red: #b64242;
+        --chip: rgba(47,125,90,.10);
+        --chipBg: rgba(255,255,255,.80);
+        --chipShadow: 0 6px 16px rgba(14,30,22,.06);
+      }
+      [data-theme="dark"]{
+        --bg: #0b1612;
+        --card: #0f1f19;
+        --text: #e8f4ee;
+        --muted: rgba(232,244,238,.72);
+        --border: rgba(232,244,238,.12);
+        --shadow: 0 14px 38px rgba(0,0,0,.42);
+        --green: #46c08a;
+        --amber: #f0b34b;
+        --red: #ff7a7a;
+        --chip: rgba(99,215,164,.10);
+        --chipBg: rgba(15,31,25,.72);
+        --chipShadow: 0 10px 26px rgba(0,0,0,.45);
+      }
+      *{ box-sizing: border-box; }
+      html, body{ height: 100%; }
+      body{
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background:
+          radial-gradient(1100px 640px at 8% 0%, rgba(61,166,118,.12), rgba(61,166,118,0)),
+          radial-gradient(1200px 680px at 100% 10%, rgba(47,125,90,.08), rgba(47,125,90,0)),
+          var(--bg);
+      }
+      .container{
+        width: min(1100px, 100%);
+        margin: 0 auto;
+        padding: 20px 14px 40px;
+      }
+      .topbar{
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .title h1{
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: .2px;
+      }
+      .title .sub{
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .chips{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+      .chip{
+        background: var(--chipBg);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+        border-radius: 999px;
+        padding: 8px 10px;
+        font-size: 12px;
+        color: var(--muted);
+        box-shadow: var(--chipShadow);
+        font-variant-numeric: tabular-nums;
+      }
+      .themeToggle{
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--border);
+        background: var(--chipBg);
+        box-shadow: var(--chipShadow);
+        backdrop-filter: blur(8px);
+        border-radius: 999px;
+        padding: 8px 10px;
+        font-size: 12px;
+        color: var(--muted);
+        cursor: pointer;
+        user-select: none;
+      }
+      .themeToggle strong{
+        color: var(--text);
+        font-weight: 750;
+      }
+      .themeToggle:focus{
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(61,166,118,.22), var(--chipShadow);
+      }
+      .themeToggleIcon{
+        width: 18px;
+        height: 18px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        background: rgba(61,166,118,.14);
+        color: var(--text);
+        font-weight: 900;
+      }
+      [data-theme="dark"] .themeToggleIcon{
+        background: rgba(99,215,164,.16);
+      }
+      .grid{
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 920px){
+        .grid{
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+        }
+        .span2{ grid-column: 1 / -1; }
+      }
+      .card{
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .cardHeader{
+        padding: 14px 16px 10px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .cardHeader h2{
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: .2px;
+      }
+      .cardHeader .meta{
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      .cardBody{ padding: 14px 16px 16px; }
+      .muted{ color: var(--muted); }
+      .kpis{
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 520px){
+        .kpis{
+          grid-template-columns: 1.2fr .9fr .9fr;
+        }
+      }
+      .kpi{
+        border: 1px solid rgba(20,42,34,.08);
+        border-radius: 16px;
+        padding: 12px 12px;
+        background: linear-gradient(180deg, rgba(47,125,90,.05), rgba(255,255,255,0));
+      }
+      .kpi .label{
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+      .kpi .value{
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: .2px;
+        font-variant-numeric: tabular-nums;
+      }
+      .kpi .value small{
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--muted);
+        margin-left: 6px;
+      }
+      .pill{
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 12px;
+        border: 1px solid rgba(20,42,34,.10);
+        background: rgba(255,255,255,.75);
+      }
+      .pillDot{
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--muted);
+        flex: 0 0 8px;
+      }
+      .pill.green{ background: rgba(47,125,90,.10); border-color: rgba(47,125,90,.18); color: #1f5a40; }
+      .pill.green .pillDot{ background: var(--green); }
+      .pill.amber{ background: rgba(183,119,17,.10); border-color: rgba(183,119,17,.20); color: #6a4510; }
+      .pill.amber .pillDot{ background: var(--amber); }
+      .pill.red{ background: rgba(182,66,66,.10); border-color: rgba(182,66,66,.20); color: #6b1f1f; }
+      .pill.red .pillDot{ background: var(--red); }
+      .chartWrap{
+        position: relative;
+        height: 330px;
+      }
+      @media (max-width: 520px){
+        .chartWrap{ height: 280px; }
+      }
+      .chartWrap.short{ height: 280px; }
+      .chartWrap canvas{ width: 100% !important; height: 100% !important; }
+      .empty{
+        padding: 14px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .rowLine{
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .errorBanner{
+        border-radius: 16px;
+        border: 1px solid rgba(182,66,66,.25);
+        background: rgba(182,66,66,.08);
+        padding: 12px 12px;
+        color: #5c1f1f;
+        display: none;
+      }
+      a.link{
+        color: var(--green);
+        text-decoration: none;
+        font-weight: 650;
+      }
+      a.link:hover{ text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="topbar">
+        <div class="title">
+          <h1>Amma’s Health</h1>
+          <div class="sub" id="subtitle">Loading…</div>
+        </div>
+        <div class="chips">
+          <button type="button" class="themeToggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="themeToggleIcon" aria-hidden="true" id="themeToggleIcon">◐</span>
+            <span>Theme <strong id="themeToggleText">Auto</strong></span>
+          </button>
+          <div class="chip" id="todayChip">Today: —</div>
+          <div class="chip" id="lastLoggedChip">Last logged: —</div>
+        </div>
+      </div>
+
+      <div class="errorBanner" id="errorBanner"></div>
+
+      <div class="grid">
+        <section class="card span2">
+          <div class="cardHeader">
+            <h2>Today’s snapshot</h2>
+            <p class="meta" id="todayMeta">—</p>
+          </div>
+          <div class="cardBody">
+            <div class="kpis" id="snapshotKpis" style="display:none">
+              <div class="kpi">
+                <div class="label">Post-dinner blood sugar</div>
+                <div class="value" id="bsValue">— <small>mg/dL</small></div>
+                <div class="rowLine">
+                  <span class="pill" id="bsPill"><span class="pillDot"></span><span id="bsBand">—</span></span>
+                </div>
+              </div>
+              <div class="kpi">
+                <div class="label">Sleep</div>
+                <div class="value" id="sleepValue">— <small>hrs</small></div>
+                <div class="rowLine">
+                  <span class="muted" id="sleepTimes">—</span>
+                </div>
+              </div>
+              <div class="kpi">
+                <div class="label">Snacks</div>
+                <div class="value" id="snackValue">—</div>
+                <div class="rowLine">
+                  <span class="muted" id="noteValue">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="empty" id="noToday">No log yet today.</div>
+          </div>
+        </section>
+
+        <section class="card span2">
+          <div class="cardHeader">
+            <h2>30-day blood sugar trend</h2>
+            <p class="meta">Target 140 · Concern 180</p>
+          </div>
+          <div class="cardBody">
+            <div class="chartWrap" id="bsChartWrap">
+              <canvas id="bsChart"></canvas>
+            </div>
+            <div class="empty" id="bsEmpty" style="display:none">Not enough data yet.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="cardHeader">
+            <h2>Sleep (last 14 days)</h2>
+            <p class="meta">Goal 7 hours</p>
+          </div>
+          <div class="cardBody">
+            <div class="chartWrap short" id="sleepChartWrap">
+              <canvas id="sleepChart"></canvas>
+            </div>
+            <div class="empty" id="sleepEmpty" style="display:none">Not enough data yet.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="cardHeader">
+            <h2>Snack frequency (last 30 days)</h2>
+            <p class="meta">None · A little · Quite a bit</p>
+          </div>
+          <div class="cardBody">
+            <div class="chartWrap short" id="snackChartWrap">
+              <canvas id="snackChart"></canvas>
+            </div>
+            <div class="empty" id="snackEmpty" style="display:none">Not enough data yet.</div>
+          </div>
+        </section>
+
+        <section class="card span2">
+          <div class="cardHeader">
+            <h2>Logging streak</h2>
+            <p class="meta" id="streakMeta">—</p>
+          </div>
+          <div class="cardBody">
+            <div class="kpis" style="grid-template-columns: 1fr 1fr;">
+              <div class="kpi">
+                <div class="label">Current streak</div>
+                <div class="value" id="streakDays">— <small>days</small></div>
+              </div>
+              <div class="kpi">
+                <div class="label">Last 30 days</div>
+                <div class="value" id="monthLogged">— <small>days</small></div>
+              </div>
+            </div>
+            <div class="empty" id="streakLine" style="margin-top:10px">—</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script>
+      // Theme (persisted)
+      const THEME_KEY = "amma_theme";
+      function getPreferredTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") return saved;
+        return "auto";
+      }
+      function systemTheme() {
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function applyTheme(mode) {
+        const m = mode || "auto";
+        const actual = (m === "auto") ? systemTheme() : m;
+        document.documentElement.dataset.theme = actual === "dark" ? "dark" : "light";
+        const txt = document.getElementById("themeToggleText");
+        const ic = document.getElementById("themeToggleIcon");
+        if (txt) txt.textContent = m[0].toUpperCase() + m.slice(1);
+        if (ic) ic.textContent = actual === "dark" ? "◑" : "◐";
+      }
+      function cycleTheme(mode) {
+        if (mode === "auto") return "light";
+        if (mode === "light") return "dark";
+        return "auto";
+      }
+
+      let themeMode = getPreferredTheme();
+      applyTheme(themeMode);
+      const mm = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      if (mm && mm.addEventListener) {
+        mm.addEventListener("change", () => {
+          if (getPreferredTheme() === "auto") applyTheme("auto");
+        });
+      }
+      const themeToggleBtn = document.getElementById("themeToggle");
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", () => {
+          themeMode = cycleTheme(getPreferredTheme());
+          localStorage.setItem(THEME_KEY, themeMode);
+          applyTheme(themeMode);
+        });
+      }
+
+      // Easy to swap:
+      const PUBLISHED_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTLhk4bIlX5NRFgKuypi9EZdvq-UK8qscwSvlBsa-ajJSSDm1tv5l9eAqF-fgXD2Y-JzNyZwnRlRzGh/pub?gid=0&single=true&output=csv";
+
+      const THRESHOLDS = { target: 140, concern: 180 };
+      const COLORS = {
+        green: "#2f7d5a",
+        amber: "#b77711",
+        red: "#b64242",
+        grid: "rgba(20,42,34,.10)",
+        text: "#142a22",
+        muted: "#4c6b5c",
+      };
+
+      const el = {
+        subtitle: document.getElementById("subtitle"),
+        todayChip: document.getElementById("todayChip"),
+        lastLoggedChip: document.getElementById("lastLoggedChip"),
+        errorBanner: document.getElementById("errorBanner"),
+
+        todayMeta: document.getElementById("todayMeta"),
+        snapshotKpis: document.getElementById("snapshotKpis"),
+        noToday: document.getElementById("noToday"),
+        bsValue: document.getElementById("bsValue"),
+        bsPill: document.getElementById("bsPill"),
+        bsBand: document.getElementById("bsBand"),
+        sleepValue: document.getElementById("sleepValue"),
+        sleepTimes: document.getElementById("sleepTimes"),
+        snackValue: document.getElementById("snackValue"),
+        noteValue: document.getElementById("noteValue"),
+
+        bsEmpty: document.getElementById("bsEmpty"),
+        sleepEmpty: document.getElementById("sleepEmpty"),
+        snackEmpty: document.getElementById("snackEmpty"),
+
+        streakMeta: document.getElementById("streakMeta"),
+        streakDays: document.getElementById("streakDays"),
+        monthLogged: document.getElementById("monthLogged"),
+        streakLine: document.getElementById("streakLine"),
+
+        bsCanvas: document.getElementById("bsChart"),
+        sleepCanvas: document.getElementById("sleepChart"),
+        snackCanvas: document.getElementById("snackChart"),
+      };
+
+      function setError(text) {
+        if (!text) {
+          el.errorBanner.style.display = "none";
+          el.errorBanner.textContent = "";
+          return;
+        }
+        el.errorBanner.style.display = "block";
+        el.errorBanner.textContent = text;
+      }
+
+      function pad2(n) { return String(n).padStart(2, "0"); }
+
+      function dayKeyLocal(date) {
+        return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate());
+      }
+
+      function formatDateLong(date) {
+        return new Intl.DateTimeFormat(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" }).format(date);
+      }
+
+      function formatDateShort(date) {
+        return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(date);
+      }
+
+      function formatTime(date) {
+        return new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(date);
+      }
+
+      function parseHHMMToMinutes(hhmm) {
+        if (!hhmm || typeof hhmm !== "string") return null;
+        const m = hhmm.match(/^(\d{1,2}):(\d{2})$/);
+        if (!m) return null;
+        const h = Number(m[1]);
+        const min = Number(m[2]);
+        if (!Number.isFinite(h) || !Number.isFinite(min)) return null;
+        if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+        return h * 60 + min;
+      }
+
+      function formatHHMM12(hhmm) {
+        const mins = parseHHMMToMinutes(hhmm);
+        if (mins === null) return "—";
+        const h24 = Math.floor(mins / 60);
+        const m = mins % 60;
+        const ampm = h24 >= 12 ? "PM" : "AM";
+        const h12 = ((h24 + 11) % 12) + 1;
+        return `${h12}:${String(m).padStart(2, "0")} ${ampm}`;
+      }
+
+      function timeAgo(ms) {
+        const s = Math.max(0, Math.floor(ms / 1000));
+        const m = Math.floor(s / 60);
+        const h = Math.floor(m / 60);
+        const d = Math.floor(h / 24);
+        if (d > 0) return d + "d " + (h % 24) + "h ago";
+        if (h > 0) return h + "h " + (m % 60) + "m ago";
+        if (m > 0) return m + "m ago";
+        return s + "s ago";
+      }
+
+      // RFC4180-ish CSV parser (handles quotes, commas, newlines)
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let i = 0;
+        let field = "";
+        let inQuotes = false;
+
+        function pushField() { row.push(field); field = ""; }
+        function pushRow() { rows.push(row); row = []; }
+
+        while (i < text.length) {
+          const c = text[i];
+          if (inQuotes) {
+            if (c === '"') {
+              if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+              inQuotes = false; i++; continue;
+            }
+            field += c; i++; continue;
+          }
+
+          if (c === '"') { inQuotes = true; i++; continue; }
+          if (c === ",") { pushField(); i++; continue; }
+          if (c === "\r") { i++; continue; }
+          if (c === "\n") { pushField(); pushRow(); i++; continue; }
+          field += c; i++;
+        }
+        pushField();
+        if (row.length > 1 || row[0] !== "") pushRow();
+        return rows;
+      }
+
+      function toNumber(v) {
+        const n = Number(v);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function bandForBloodSugar(v) {
+        if (v === null) return { band: "—", kind: "pill" };
+        if (v < THRESHOLDS.target) return { band: "Good", kind: "green" };
+        if (v <= THRESHOLDS.concern) return { band: "Watch", kind: "amber" };
+        return { band: "High", kind: "red" };
+      }
+
+      function snackCounts(entries) {
+        const c = { "None": 0, "A little": 0, "Quite a bit": 0 };
+        entries.forEach((e) => { if (c[e.snacks] !== undefined) c[e.snacks]++; });
+        return c;
+      }
+
+      function uniqueDaysInRange(daySet, startDateInclusive, endDateInclusive) {
+        const startKey = dayKeyLocal(startDateInclusive);
+        const endKey = dayKeyLocal(endDateInclusive);
+        let count = 0;
+        for (const k of daySet) {
+          if (k >= startKey && k <= endKey) count++;
+        }
+        return count;
+      }
+
+      function dateMinusDays(date, days) {
+        const d = new Date(date);
+        d.setDate(d.getDate() - days);
+        return d;
+      }
+
+      function streakFrom(daySet, startKey) {
+        let streak = 0;
+        let cur = new Date(startKey + "T12:00:00"); // midday to avoid DST edge cases
+        while (true) {
+          const k = dayKeyLocal(cur);
+          if (!daySet.has(k)) break;
+          streak++;
+          cur.setDate(cur.getDate() - 1);
+        }
+        return streak;
+      }
+
+      const referenceLinesPlugin = {
+        id: "referenceLinesPlugin",
+        afterDraw(chart, args, opts) {
+          if (!opts || !opts.lines || !opts.lines.length) return;
+          const { ctx, chartArea, scales } = chart;
+          const yScale = scales.y;
+          if (!chartArea || !yScale) return;
+
+          ctx.save();
+          ctx.font = "12px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial";
+          ctx.textBaseline = "middle";
+
+          opts.lines.forEach((ln) => {
+            const y = yScale.getPixelForValue(ln.value);
+            if (!Number.isFinite(y)) return;
+
+            ctx.strokeStyle = ln.color || "rgba(0,0,0,.25)";
+            ctx.lineWidth = 1;
+            ctx.setLineDash([6, 6]);
+            ctx.beginPath();
+            ctx.moveTo(chartArea.left, y);
+            ctx.lineTo(chartArea.right, y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            if (ln.label) {
+              const x = chartArea.right - 8;
+              ctx.fillStyle = ln.color || COLORS.muted;
+              ctx.textAlign = "right";
+              ctx.fillText(ln.label, x, y);
+            }
+          });
+
+          ctx.restore();
+        }
+      };
+
+      Chart.register(referenceLinesPlugin);
+
+      let charts = { bs: null, sleep: null, snack: null };
+
+      function destroyCharts() {
+        Object.values(charts).forEach((c) => { try { if (c) c.destroy(); } catch (_) {} });
+        charts = { bs: null, sleep: null, snack: null };
+      }
+
+      function ensureConfig() {
+        if (!PUBLISHED_CSV_URL || PUBLISHED_CSV_URL.includes("https://docs.google.com/spreadsheets/d/e/2PACX-1vTLhk4bIlX5NRFgKuypi9EZdvq-UK8qscwSvlBsa-ajJSSDm1tv5l9eAqF-fgXD2Y-JzNyZwnRlRzGh/pub?gid=0&single=true&output=csv")) {
+          setError("Paste your published CSV URL into PUBLISHED_CSV_URL at the top of index.html.");
+          return false;
+        }
+        return true;
+      }
+
+      async function load() {
+        setError("");
+        el.subtitle.textContent = "Loading…";
+        destroyCharts();
+
+        const today = new Date();
+        el.todayChip.textContent = "Today: " + formatDateLong(today);
+
+        if (!ensureConfig()) return;
+
+        const res = await fetch(PUBLISHED_CSV_URL, { method: "GET", mode: "cors", cache: "no-store" });
+        if (!res.ok) throw new Error("Couldn’t load CSV (" + res.status + ").");
+        const text = await res.text();
+        const rows = parseCSV(text).filter((r) => r.some((c) => String(c || "").trim() !== ""));
+        if (!rows.length) throw new Error("CSV appears empty.");
+
+        const header = rows[0].map((h) => String(h || "").trim());
+        const idx = (name) => header.indexOf(name);
+        const required = ["Timestamp", "Blood Sugar", "Sleep Start", "Sleep End", "Sleep Hours", "Snacks", "Note"];
+        const missing = required.filter((c) => idx(c) === -1);
+        if (missing.length) throw new Error("CSV missing columns: " + missing.join(", "));
+
+        const entries = [];
+        for (let r = 1; r < rows.length; r++) {
+          const row = rows[r];
+          const tsRaw = row[idx("Timestamp")];
+          const ts = new Date(tsRaw);
+          if (!tsRaw || isNaN(ts.getTime())) continue;
+          entries.push({
+            timestamp: ts,
+            bloodSugar: toNumber(row[idx("Blood Sugar")]),
+            sleepStart: String(row[idx("Sleep Start")] || "").trim(),
+            sleepEnd: String(row[idx("Sleep End")] || "").trim(),
+            sleepHours: toNumber(row[idx("Sleep Hours")]),
+            snacks: String(row[idx("Snacks")] || "").trim(),
+            note: String(row[idx("Note")] || "").trim(),
+          });
+        }
+        entries.sort((a, b) => a.timestamp - b.timestamp);
+        if (!entries.length) throw new Error("No readable rows found yet.");
+
+        const last = entries[entries.length - 1];
+        el.lastLoggedChip.textContent = "Last logged: " + formatDateShort(last.timestamp) + " · " + timeAgo(Date.now() - last.timestamp.getTime());
+        el.subtitle.textContent = "Last update: " + formatDateLong(last.timestamp) + " · " + formatTime(last.timestamp);
+
+        // Snapshot
+        const todayKey = dayKeyLocal(today);
+        const todayEntries = entries.filter((e) => dayKeyLocal(e.timestamp) === todayKey);
+        if (todayEntries.length) {
+          const latestToday = todayEntries[todayEntries.length - 1];
+          el.noToday.style.display = "none";
+          el.snapshotKpis.style.display = "grid";
+          el.todayMeta.textContent = "Logged " + timeAgo(Date.now() - latestToday.timestamp.getTime());
+
+          const bs = latestToday.bloodSugar;
+          el.bsValue.innerHTML = (bs !== null ? String(Math.round(bs)) : "—") + ' <small>mg/dL</small>';
+          const band = bandForBloodSugar(bs);
+          el.bsBand.textContent = band.band;
+          el.bsPill.className = "pill " + band.kind;
+
+          const sh = latestToday.sleepHours;
+          el.sleepValue.innerHTML = (sh !== null ? sh.toFixed(sh % 1 === 0 ? 0 : 2) : "—") + ' <small>hrs</small>';
+          const times = (latestToday.sleepStart && latestToday.sleepEnd)
+            ? (formatHHMM12(latestToday.sleepStart) + " → " + formatHHMM12(latestToday.sleepEnd))
+            : "—";
+          el.sleepTimes.textContent = times;
+
+          el.snackValue.textContent = latestToday.snacks || "—";
+          el.noteValue.textContent = latestToday.note ? ("Note: " + latestToday.note) : " ";
+        } else {
+          el.snapshotKpis.style.display = "none";
+          el.noToday.style.display = "block";
+          el.todayMeta.textContent = "—";
+        }
+
+        // Day set for streaks / counts
+        const daySet = new Set(entries.map((e) => dayKeyLocal(e.timestamp)));
+        const lastKey = dayKeyLocal(last.timestamp);
+        const startKeyForStreak = daySet.has(todayKey) ? todayKey : lastKey;
+        const streak = streakFrom(daySet, startKeyForStreak);
+
+        const rangeStart30 = dateMinusDays(today, 29);
+        const days30 = uniqueDaysInRange(daySet, rangeStart30, today);
+
+        el.streakDays.innerHTML = String(streak) + ' <small>days</small>';
+        el.monthLogged.innerHTML = String(days30) + ' <small>days</small>';
+        el.streakMeta.textContent = "From " + (daySet.has(todayKey) ? "today" : "last log");
+        el.streakLine.textContent = streak + " day streak · " + days30 + "/30 days this month";
+
+        // Charts: build data windows
+        const cutoff30 = dateMinusDays(today, 29).getTime();
+        const last30 = entries.filter((e) => e.timestamp.getTime() >= cutoff30);
+
+        buildBloodSugarChart(last30);
+        buildSleepChart(last30, today);
+        buildSnackChart(last30);
+      }
+
+      function buildBloodSugarChart(last30) {
+        const points = last30
+          .filter((e) => e.bloodSugar !== null)
+          .map((e) => ({ x: dayKeyLocal(e.timestamp), y: e.bloodSugar }));
+
+        if (points.length < 2) {
+          el.bsEmpty.style.display = "block";
+          return;
+        }
+        el.bsEmpty.style.display = "none";
+
+        const ctx = el.bsCanvas.getContext("2d");
+        charts.bs = new Chart(ctx, {
+          type: "line",
+          data: {
+            datasets: [{
+              label: "Blood Sugar",
+              data: points,
+              parsing: false,
+              borderWidth: 3,
+              tension: 0.25,
+              pointRadius: 3.5,
+              pointHoverRadius: 6,
+              pointBackgroundColor: "#ffffff",
+              pointBorderWidth: 2,
+              pointBorderColor: COLORS.green,
+              borderColor: COLORS.green,
+              segment: {
+                borderColor: (ctx) => {
+                  const y = ctx.p1 && ctx.p1.parsed ? ctx.p1.parsed.y : null;
+                  if (y === null || y === undefined) return COLORS.green;
+                  if (y < THRESHOLDS.target) return COLORS.green;
+                  if (y <= THRESHOLDS.concern) return COLORS.amber;
+                  return COLORS.red;
+                }
+              }
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "nearest", intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: (items) => {
+                    const x = items[0] && items[0].raw ? items[0].raw.x : "";
+                    const d = new Date(x + "T12:00:00");
+                    return formatDateLong(d);
+                  },
+                  label: (item) => " " + Math.round(item.raw.y) + " mg/dL",
+                }
+              },
+              referenceLinesPlugin: {
+                lines: [
+                  { value: THRESHOLDS.target, label: "target 140", color: "rgba(47,125,90,.55)" },
+                  { value: THRESHOLDS.concern, label: "concern 180", color: "rgba(182,66,66,.55)" },
+                ]
+              }
+            },
+            scales: {
+              x: {
+                type: "category",
+                grid: { display: false },
+                ticks: { color: COLORS.muted, maxRotation: 0, autoSkip: true },
+              },
+              y: {
+                beginAtZero: false,
+                grid: { color: COLORS.grid },
+                ticks: { color: COLORS.muted },
+              }
+            }
+          }
+        });
+      }
+
+      function buildSleepChart(last30, today) {
+        // most recent entry per day for sleep
+        const byDay = new Map();
+        last30.forEach((e) => {
+          const k = dayKeyLocal(e.timestamp);
+          const prev = byDay.get(k);
+          if (!prev || prev.timestamp < e.timestamp) byDay.set(k, e);
+        });
+
+        const keys = Array.from(byDay.keys()).sort();
+        const last14Keys = keys.slice(Math.max(0, keys.length - 14));
+        const labels = last14Keys.map((k) => {
+          const d = new Date(k + "T12:00:00");
+          return formatDateShort(d);
+        });
+        const values = last14Keys.map((k) => {
+          const e = byDay.get(k);
+          return (e && e.sleepHours !== null) ? e.sleepHours : null;
+        });
+
+        const present = values.filter((v) => v !== null);
+        if (present.length < 2) {
+          el.sleepEmpty.style.display = "block";
+          return;
+        }
+        el.sleepEmpty.style.display = "none";
+
+        function barColor(v) {
+          if (v === null) return "rgba(20,42,34,.10)";
+          if (v >= 7) return "rgba(47,125,90,.85)";
+          if (v >= 5) return "rgba(183,119,17,.85)";
+          return "rgba(182,66,66,.85)";
+        }
+
+        const ctx = el.sleepCanvas.getContext("2d");
+        charts.sleep = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{
+              label: "Sleep (hrs)",
+              data: values,
+              backgroundColor: values.map(barColor),
+              borderRadius: 10,
+              borderSkipped: false,
+              maxBarThickness: 28,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (item) => {
+                    const v = item.raw;
+                    if (v === null) return " —";
+                    return " " + v.toFixed(v % 1 === 0 ? 0 : 2) + " hrs";
+                  }
+                }
+              },
+              referenceLinesPlugin: {
+                lines: [
+                  { value: 7, label: "7h", color: "rgba(47,125,90,.55)" },
+                ]
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: COLORS.muted } },
+              y: {
+                beginAtZero: true,
+                grid: { color: COLORS.grid },
+                ticks: { color: COLORS.muted },
+                suggestedMax: Math.max(8, Math.ceil(Math.max(...present) + 1)),
+              }
+            }
+          }
+        });
+      }
+
+      function buildSnackChart(last30) {
+        const counts = snackCounts(last30);
+        const total = Object.values(counts).reduce((a, b) => a + b, 0);
+        if (total < 2) {
+          el.snackEmpty.style.display = "block";
+          return;
+        }
+        el.snackEmpty.style.display = "none";
+
+        const labels = ["None", "A little", "Quite a bit"];
+        const data = labels.map((k) => counts[k] || 0);
+
+        const ctx = el.snackCanvas.getContext("2d");
+        charts.snack = new Chart(ctx, {
+          type: "doughnut",
+          data: {
+            labels,
+            datasets: [{
+              data,
+              backgroundColor: [
+                "rgba(47,125,90,.85)",
+                "rgba(183,119,17,.85)",
+                "rgba(182,66,66,.85)",
+              ],
+              borderColor: "rgba(255,255,255,.95)",
+              borderWidth: 2,
+              hoverOffset: 6,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { color: COLORS.muted, usePointStyle: true, boxWidth: 10 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (item) => {
+                    const v = item.raw;
+                    const pct = total ? Math.round((v / total) * 100) : 0;
+                    return " " + item.label + ": " + pct + "% (" + v + ")";
+                  }
+                }
+              }
+            },
+            cutout: "62%",
+          }
+        });
+      }
+
+      (async function init() {
+        try {
+          await load();
+        } catch (err) {
+          setError(String(err && err.message ? err.message : err));
+          el.subtitle.textContent = "Couldn’t load data.";
+        }
+      })();
+    </script>
+  </body>
+</html>
